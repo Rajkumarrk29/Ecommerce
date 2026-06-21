@@ -1,0 +1,26 @@
+# Visual Studio and build output
+.vs/
+**/bin/
+**/obj/
+*.user
+
+# Local databases and transient SQLite files
+*.db
+*.db-shm
+*.db-wal
+
+# Local logs
+*.log
+
+# Temporary verification build folders
+_verify_build/
+_orders_verify_build/
+_pagination_verify_build/
+_photo_verify_build/
+_search_verify_build/
+_search_verify_build2/
+_ui_verify_build/
+
+# OS-generated files
+.DS_Store
+Thumbs.db

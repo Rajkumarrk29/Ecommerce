@@ -1,0 +1,363 @@
+@{
+    ViewData["Title"] = "Kids Fashion Store";
+}
+<div class="commerce-canvas">
+    <div class="commerce-board">
+        <header class="commerce-topbar">
+            <a class="brand-pill" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">S</span>
+                <span>stylecart.</span>
+            </a>
+
+            <div class="top-search">
+                <input id="searchInput" class="form-control" type="search" placeholder="Search saree, chudidar, boys, girls" />
+                <button class="search-button" type="button" aria-label="Search">Go</button>
+            </div>
+
+            <div class="top-actions">
+                <a class="round-action" href="#cartPanel" aria-label="Toggle">
+                    <i class="bi bi-lightbulb-fill"></i>
+                </a>
+                <button id="ordersBtn" class="round-action" type="button" aria-label="View my orders" title="My Orders">
+                    <i class="bi bi-cart3"></i>
+                </button>
+@*                 <a class="round-action" href="#cartPanel" aria-label="Cart">Toggle</a> *@
+                <button class="round-action heart-action" type="button" data-bs-toggle="modal" data-bs-target="#wishlistModal" aria-label="Wishlist">
+                    <i class="bi bi-heart-fill"></i>
+                </button>
+                <a class="user-chip" href="#authModal" data-bs-toggle="modal">
+                    <span id="currentUser">Guest</span>
+                    <span class="avatar-dot">SC</span>
+                </a>
+                <button id="logoutBtn" class="btn btn-dark btn-sm d-none" type="button">Logout</button>
+            </div>
+        </header>
+
+        <div id="alertHost"></div>
+
+@*         <section class="hero-layout">
+            <div class="hero-card">
+                <div class="hero-copy">
+                    <span class="soft-label">Kids fashion is classic</span>
+                    <h1>Everyday styles for little stars.</h1>
+                    <div class="hero-note">
+                        <span class="hero-number">01</span>
+                        <p>Girls saree, chudidar, boys kurta sets, and playful kidswear in one smooth shopping experience.</p>
+                    </div>
+                    <a class="hero-cta" href="#catalog">
+                        <span>View all products</span>
+                        <span class="arrow-disc">Up</span>
+                    </a>
+                </div>
+                <img class="hero-visual" src="~/images/photos/Main.png" alt="Featured kids fashion" />
+                
+            </div> *@
+        <section class="hero-layout">
+            <div class="hero-card">
+
+                <img class="hero-bg" src="~/images/photos/Main.png" alt="Featured kids fashion" />
+
+                <div class="hero-copy">
+                    <span class="soft-label">Kids fashion is classic</span>
+
+                    <h1>Color of Summer Outfit</h1>
+
+                    <div class="hero-note">
+                        <p>
+                        100+ Collections for your outfit
+                        inspirations in this summer
+                        </p>
+                    </div>
+
+                    <a class="hero-cta" href="#catalog">
+                        <span>VIEW COLLECTIONS</span>
+                        <span class="arrow-disc">?</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <aside class="feature-rail">
+                <section class="mini-card tall-feature">
+                    <img src="~/images/photos/CycleImg.png" />
+                    <a class="outdoor-activite" href="#catalog">OutDoor Activite</a>
+                </section>
+
+                <section class="mini-card tall-feature">
+                    <img src="~/images/photos/CasualComfort.png" alt="Girls festive saree" />
+                    <a class="outdoor-activite" href="#catalog">Causal Comfort</a>
+                </section>
+
+            </aside>
+        </section>
+
+        <section class="quick-row">
+            <article class="review-card">
+                <div>
+                    <h2>Casual</h2>
+                    <h2>Inspirations</h2>
+                    <p>Our favorite combinations for casual outfit that can inspire you to apply on your daily activity</p>
+                </div>
+                <a class="hero-cta" href="#catalog">
+                    <span>VIEW COLLECTIONS</span>
+                    <span class="arrow-disc">?</span>
+                </a>
+            </article>
+
+            <article class="quick-card promo-card">
+
+                <img src="~/images/photos/twoboys.png" alt="Girls frock" />
+            </article>
+
+            <article class="quick-card promo-card">
+
+                <img src="~/images/photos/Freanky.png" alt="Girls frock" />
+            </article>
+        </section>
+
+        <section class="filter-section">
+            <div class="filter-panel">
+
+                <select id="categoryFilter" class="form-select">
+                    <option value="">All Categories</option>
+                    <option value="Kids">Kids</option>
+                    <option value="Boys">Boys</option>
+                    <option value="Girls">Girls</option>
+                    <option value="Women">Women</option>
+                </select>
+
+                <select id="sizeFilter" class="form-select">
+                    <option value="">All Sizes</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                </select>
+
+                <select id="colorFilter" class="form-select">
+                    <option value="">All Colors</option>
+                    <option value="Red">Red</option>
+                    <option value="Blue">Blue</option>
+                    <option value="Green">Green</option>
+                    <option value="Black">Black</option>
+                    <option value="White">White</option>
+                </select>
+
+                <input type="number"
+                       id="minPrice"
+                       class="form-control"
+                       placeholder="Min Price">
+
+                <input type="number"
+                       id="maxPrice"
+                       class="form-control"
+                       placeholder="Max Price">
+
+                <button id="applyFilters" class="btn btn-dark">
+                    Apply Filters
+                </button>
+
+            </div>
+        </section>
+
+        <section class="store-shell" id="catalog">
+            <div class="toolbar">
+                <div>
+                    <p class="eyebrow mb-1">Catalog</p>
+                    <h2>Kids Fashion Collection</h2>
+                </div>
+                @* <div class="toolbar-controls">
+                    <select id="categoryFilter" class="form-select">
+                        <option value="">All categories</option>
+                        <option value="Kids">Kids</option>
+                        <option value="Boys">Boys</option>
+                        <option value="Girls">Girls</option>
+                        <option value="Women">Women</option>
+                    </select>
+                </div> *@
+                
+            </div>
+
+            <div class="layout-grid">
+                <div>
+                    <div id="productGrid" class="product-grid"></div>
+                    <nav id="productPagination" class="product-pagination" aria-label="Product pages"></nav>
+
+@*                     <section id="wishlistPanel" class="wish-panel">
+                        <div class="toolbar compact-toolbar">
+                            <div>
+                                <p class="eyebrow mb-1">Wishlist</p>
+                                <h2>Liked Products</h2>
+                            </div>
+                            <button id="refreshWishlistBtn" class="btn btn-outline-dark" type="button">Refresh</button>
+                        </div>
+                        <div id="wishlistGrid" class="product-grid compact-grid"></div>
+                    </section> *@
+                    <section id="adminPanel" class="admin-panel d-none">
+                        <div class="toolbar compact-toolbar">
+                            <div>
+                                <p class="eyebrow mb-1">Admin</p>
+                                <h2>Product Manager</h2>
+                            </div>
+                            <button id="newProductBtn" class="btn btn-dark" type="button">New product</button>
+                        </div>
+                        <form id="adminProductForm" class="admin-form">
+                            <input type="hidden" name="id" value="0" />
+                            <input class="form-control" name="name" placeholder="Product name" required />
+                            <select class="form-select" name="category" required>
+                                <option value="Kids">Kids</option>
+                                <option value="Boys">Boys</option>
+                                <option value="Girls">Girls</option>
+                                <option value="Women">Women</option>
+                            </select>
+                            <input class="form-control" name="brand" placeholder="Brand" required />
+                            <input class="form-control" name="size" placeholder="Size" required />
+                            <input class="form-control" name="color" placeholder="Color" required />
+                            <input class="form-control" name="price" type="number" min="1" step="1" placeholder="Price" required />
+                            <input class="form-control" name="compareAtPrice" type="number" min="0" step="1" placeholder="Old price optional" />
+                            <input class="form-control" name="stockQuantity" type="number" min="0" step="1" placeholder="Stock" required />
+                            <input class="form-control wide-field" name="imageUrl" placeholder="Image URL" required />
+                            <textarea class="form-control wide-field" name="description" rows="2" placeholder="Description" required></textarea>
+                            <label class="form-check wide-field">
+                                <input class="form-check-input" name="isActive" type="checkbox" checked />
+                                <span class="form-check-label">Active product</span>
+                            </label>
+                            <button class="btn btn-dark" type="submit">Save product</button>
+                            <button id="cancelEditBtn" class="btn btn-outline-secondary" type="button">Cancel edit</button>
+                        </form>
+                        <div id="adminProductList" class="admin-list"></div>
+                    </section>
+                </div>
+
+                <aside id="cartPanel" class="cart-panel">
+                    <div class="cart-heading">
+                        <div>
+                            <p class="eyebrow mb-1">Checkout</p>
+                            <h3>Your Cart</h3>
+                        </div>
+                        <span id="cartCount" class="badge text-bg-dark">0</span>
+                    </div>
+                    <div id="cartItems" class="cart-items"></div>
+                    <div class="cart-total">
+                        <span>Subtotal</span>
+                        <strong id="cartSubtotal">Rs 0</strong>
+                    </div>
+                    <button id="placeOrderBtn" class="btn btn-success w-100 mt-2" type="button"> Place Order</button>
+                    <button id="clearCartBtn" class="btn btn-outline-danger w-100" type="button">Clear cart</button>
+                </aside>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="modal fade" id="ordersModal" tabindex="-1" aria-labelledby="ordersModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow mb-1">Track and review</p>
+                    <h5 class="modal-title" id="ordersModalTitle">My Orders</h5>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="ordersList" class="orders-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="wishlistModal" tabindex="-1" aria-labelledby="wishlistModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="wishlistModalTitle">
+                    <i class="bi bi-heart-fill text-danger"></i>
+                    My Wishlist
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="wishlistGridModal" class="product-grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body p-0" id="productDetails"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="authModalTitle">Account</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <!-- ?? GUEST VIEW (Login / Register tabs) ?? -->
+                <div id="guestView">
+                    <ul class="nav nav-pills mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="pill"
+                                    data-bs-target="#loginForm" type="button">
+                                Login
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="pill"
+                                    data-bs-target="#registerForm" type="button">
+                                Register
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <form id="loginForm" class="tab-pane fade show active" role="tabpanel">
+                            <input class="form-control mb-2" name="email" type="email" placeholder="Email" required />
+                            <input class="form-control mb-3" name="password" type="password" placeholder="Password" required />
+                            <button class="btn btn-dark w-100" type="submit">Login</button>
+                        </form>
+                        <form id="registerForm" class="tab-pane fade" role="tabpanel">
+                            <input class="form-control mb-2" name="fullName" placeholder="Full name" required />
+                            <input class="form-control mb-2" name="email" type="email" placeholder="Email" required />
+                            <input class="form-control mb-3" name="password" type="password"
+                                   placeholder="Password (min 8 characters)" required />
+                            <button class="btn btn-dark w-100" type="submit">Create account</button>
+                        </form>
+                    </div>
+                    <p class="small text-muted mt-3 mb-0">
+                        Demo admin: admin@stylecart.local / Admin@12345
+                    </p>
+                </div>
+
+                <!-- ?? LOGGED-IN VIEW (Profile edit) ?? -->
+                <div id="profileView" class="d-none">
+                    <form id="profileForm">
+                        <div class="mb-2">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input class="form-control" id="profileName" name="fullName" placeholder="Full name" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input class="form-control" id="profileEmail" name="email" type="email" placeholder="Email" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">New Password <span class="text-muted small">(leave blank to keep current)</span></label>
+                            <input class="form-control" id="profilePassword" name="password" type="password"
+                                   placeholder="New password" />
+                        </div>
+                        <button class="btn btn-dark w-100" type="submit">Save changes</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

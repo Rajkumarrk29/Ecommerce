@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Order Success";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center p-5">
+
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle-fill text-success"
+                           style="font-size:80px;"></i>
+                    </div>
+
+                    <h1 class="fw-bold text-success">
+                        Order Placed Successfully!
+                    </h1>
+
+                    <p class="text-muted mt-3">
+                        Thank you for shopping with StyleCart.
+                        Your order has been received, your cart has been cleared,
+                        and it is now being processed.
+                    </p>
+
+                    <div class="alert alert-light border mt-4">
+
+                        <h5 class="mb-2">
+                            Order Number
+                        </h5>
+
+                        <h3 class="fw-bold text-dark">
+                            #<span id="successOrderId">@ViewBag.OrderId</span>
+                        </h3>
+
+                    </div>
+
+                    <div class="alert alert-success mt-3 mb-0 text-start">
+                        <strong id="successMessage">Your order was placed successfully.</strong>
+                        <div class="mt-2">
+                            Confirmation contact:
+                            <span id="successEmail">your email</span>
+                            and
+                            <span id="successPhone">your phone number</span>.
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="btn btn-dark me-2">
+                            Go Back to Main Page
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const raw = sessionStorage.getItem("stylecart.lastOrder");
+            if (!raw) return;
+
+            try {
+                const order = JSON.parse(raw);
+                document.getElementById("successOrderId").textContent = order.orderId;
+                document.getElementById("successMessage").textContent = order.message;
+                document.getElementById("successEmail").textContent = order.email;
+                document.getElementById("successPhone").textContent = order.phoneNumber;
+            } catch {
+                sessionStorage.removeItem("stylecart.lastOrder");
+            }
+        })();
+    </script>
+}
